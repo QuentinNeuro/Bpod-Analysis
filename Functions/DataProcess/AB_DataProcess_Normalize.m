@@ -55,6 +55,7 @@ end
 if ~isempty(testZeroAt)
     timeTW_ZeroIO=timeTW>testZeroAt(1) & timeTW<testZeroAt(2);
     dataTW_Zero=dataTW_N.*timeTW_ZeroIO;
+    dataTW_Zero(~timeTW_ZeroIO) = NaN;          % outside window -> NaN, not 0
     dataZero=mean(dataTW_Zero,2,'omitnan');
     dataTW_N=dataTW_N-dataZero;
 end
