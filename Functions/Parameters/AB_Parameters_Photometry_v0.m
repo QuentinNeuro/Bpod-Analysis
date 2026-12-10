@@ -3,7 +3,7 @@ function Par=AB_Parameters_Photometry_v0(Par,SessionData)
 DataField={'NidaqData' ; 'Nidaq2Data'};
 %% Run inside AP_Parameters_Photometry for data acquired using old Bpod protocol version
 Par.Photometry.Version=0.1;
-Par.Photometry.Channels={}; 
+Par.Photometry.CellID={}; 
 Par.Photometry.Photometry(Par.Behavior.nSessions)=0;
 if any(isfield(SessionData,DataField))
     Par.Photometry.Photometry(Par.Behavior.nSessions)=1;
@@ -28,7 +28,7 @@ if isfield(SessionData,DataField{1})
     Par.Photometry.Modulation=1;
 	Par.Photometry.recordedMod=1;
 % Fiber1 - 470
-    Par.Photometry.Channels{1}='470';
+    Par.Photometry.CellID{1}='470';
     Par.Photometry.DataField{1}=DataField{1};
     Par.Photometry.AmpField{1}='LED1_Amp';
     Par.Photometry.FreqField{1}='LED1_Freq';
@@ -53,7 +53,7 @@ if isfield(SessionData,DataField{1})
 % 405    
     if isfield(SessionData.TrialSettings(1).GUI,'LED2_Amp') % can be absent in some early version of Bpod parameters
         if SessionData.TrialSettings(1).GUI.LED2_Amp~=0
-            Par.Photometry.Channels{end+1}='405';
+            Par.Photometry.CellID{end+1}='405';
             Par.Photometry.DataField{end+1}=DataField{1};
             Par.Photometry.AmpField{end+1}='LED2_Amp';
             Par.Photometry.FreqField{end+1}='LED2_Freq';
@@ -64,7 +64,7 @@ if isfield(SessionData,DataField{1})
     end
 % Dual Fibers / PhotoDetet
     if isfield(SessionData,DataField{2})
-        Par.Photometry.Channels{end+1}='470b';
+        Par.Photometry.CellID{end+1}='470b';
         Par.Photometry.DataField{end+1}=DataField{2};
         Par.Photometry.AmpField{end+1}='LED1b_Amp';
         Par.Photometry.FreqField{end+1}='LED1b_Freq';

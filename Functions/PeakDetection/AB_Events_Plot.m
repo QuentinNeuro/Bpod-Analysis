@@ -1,14 +1,14 @@
-% %% test block
-trialType='type_1';
-data=Analysis.(trialType).Photo_470.Data;
-time=Analysis.(trialType).Photo_470.Time;
-peakStats=Analysis.(trialType).Photo_470_events;
-trialName='Visual';
-AB_Events_Ploti(peakStats,time,data,trialName);
+% % %% test block
+% trialType='type_1';
+% data=Analysis.(trialType).Photo_470.Data;
+% time=Analysis.(trialType).Photo_470.Time;
+% peakStats=Analysis.(trialType).Photo_470_events;
+% trialName='Visual';
+% AB_Events_Ploti(peakStats,time,data,trialName);
+% 
+% % clear data time peakStats trialName;
 
-% clear data time peakStats trialName;
-
-function AB_Events_Ploti(peakStats,time,data,trialName)
+function AB_Events_Plot(peakStats,time,data,trialName)
 %% Parameters
 epochTW=peakStats.epochTW;
 epochNames=peakStats.epochNames;

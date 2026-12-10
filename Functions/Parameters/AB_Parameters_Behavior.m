@@ -117,6 +117,7 @@ if isfield(SessionData.TrialSettings(1),'Names') && isfield(SessionData.TrialSet
 end
 Par.Timing.EpochZeroPSTH='PostOutcome';
 end
+
 %% Tuning protocols
 if contains(Name,'AuditoryTuning')
 Par.Behavior.Behavior='AuditoryTuning';
@@ -134,7 +135,7 @@ Par.Behavior.Phase='VisualTuning';
 Par.Timing.EpochNames{1}='Cue';
 Par.Timing.EpochStates{1}='CueDelivery';
 Par.Timing.EpochTimeReset_auto=[0 1.5];
-Par.Data.BaselineBefAft=1;
+% Par.Data.BaselineBefAft=1;
 Par.Timing.EpochZeroPSTH='CueDelivery';
 end
 
@@ -151,10 +152,10 @@ if isfield(SessionData.RawEvents.Trial{1, 1}.States,'StimDelivery')
     Par.Timing.EpochZeroPSTH='StimDelivery';
 end
 if sum(contains(Par.Behavior.TrialNames,'Train_1Hz_500s_5ms_5V'))>0
-    Par.Behavior.TrialNames(contains(Par.TrialNames,'Train_1Hz_500s_5ms_5V'))={'Train_10Hz_500ms_5ms_5V'};
+    Par.Behavior.TrialNames(contains(Par.Behavior.TrialNames,'Train_1Hz_500s_5ms_5V'))={'Train_10Hz_500ms_5ms_5V'};
 end
 if sum(contains(Par.Behavior.TrialNames,'Train_10Hz_500s_5ms_5V'))>0
-    Par.Behavior.TrialNames(contains(Par.TrialNames,'Train_10Hz_500s_5ms_5V'))={'Train_10Hz_500ms_5ms_5V'};
+    Par.Behavior.TrialNames(contains(Par.Behavior.TrialNames,'Train_10Hz_500s_5ms_5V'))={'Train_10Hz_500ms_5ms_5V'};
 end
 end
 
@@ -179,7 +180,11 @@ end
 end
 
 %% Other users and default parameters
+if ~isempty(ls('*PRIME*'))
+    Par=AB_Parameters_PRIME(Par,'Behavior');
+end
 if isempty(Par.Behavior.Behavior)
+    % AOD
 if contains(Name,'AudCuedPavl','IgnoreCase',true)
     Par.Name='AOD_ACh';        %'AOD_ACh' - VIP-GCaMP
     Par.Rig='AOD';             %'AOD' 'NA'
@@ -192,6 +197,7 @@ if contains(Name,'AudCuedPavl','IgnoreCase',true)
     Par.Timing.EpochZeroPSTH='Cue';
     Par.Timing.EpochTimeReset_auto=[0 1 ; 1.5 3.5 ; 1 2];
     Par.Timing.PSTH=[-6 6]; 
+       % Prime
 else
     disp('Could not autodetect the behavior protocol')
     Par.Behavior=LP.D.Behavior;

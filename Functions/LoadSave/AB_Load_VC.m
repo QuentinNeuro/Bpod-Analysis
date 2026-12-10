@@ -65,9 +65,10 @@ if ~isfield(Analysis.Parameters,'LauncherVer')
     else
         newPar.Photometry.Phase=0;
     end
-    newPar.Photometry.Channels={};
+    
+    newPar.Photometry.CellID={};
     for c=1:size(oldPar.PhotoCh,2)
-        newPar.Photometry.Channels{c}=char(oldPar.PhotoCh{c});
+        newPar.Photometry.CellID{c}=char(oldPar.PhotoCh{c});
     end
     if ~isfield(oldPar,'Stimulation')
         newPar.Stimulation.Stimulation=0;
@@ -126,7 +127,10 @@ if isfield(Analysis.Core,'Pup')
     end
 end
 else
-    if ~isfield(Analysis.Parameters.Photometry,'DataField')
+    if ~isfield(Analysis.Parameters.Photometry,'DataField') && isfield(Analysis.Parameters.Photometry,'NidaqFields')
         Analysis.Parameters.Photometry.DataField=Analysis.Parameters.Photometry.NidaqFields;
+    end
+    if ~isfield(Analysis.Parameters.Photometry,'CellID')
+        Analysis.Parameters.Photometry.CellID=Analysis.Parameters.Photometry.Channels;
     end
 end

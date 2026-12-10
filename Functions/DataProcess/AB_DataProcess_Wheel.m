@@ -1,5 +1,9 @@
 function Analysis=AB_DataProcess_Wheel(Analysis)
 
+if ~any(Analysis.Filters.RecWheel)
+    Analysis.Parameters.Wheel.Wheel=zeros(size(Analysis.Parameters.Wheel.Wheel));
+    return
+end
 %% Parameters
 nTrials=Analysis.AllData.nTrials;
 timeToZero=Analysis.AllData.Time.Zero;

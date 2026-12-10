@@ -2,7 +2,7 @@ function Analysis=AB_Photometry_2ChFit(Analysis)
 
 %% Parameters
 nTrials=Analysis.Core.nTrials;
-nbOfChannels=size(Analysis.Parameters.Photometry.Channels,2);
+nbOfChannels=size(Analysis.Parameters.Photometry.CellID,2);
 if nbOfChannels==1
     disp('Error in AB_Photometry_2ChFit, only 1 channel available')
     return
@@ -34,8 +34,8 @@ end
 
 %% Save in Analysis structure
 Analysis.Parameters.Photometry.Fit=p;
-Analysis.Parameters.Photometry.Channels{end+1}='Fit';
-Analysis.Parameters.Data.Label{end+1}='Fiber1_Fit';
+Analysis.Parameters.Photometry.CellID{3}='Fit';
+Analysis.Parameters.Data.Label{3}='Fiber1_Fit';
 Analysis.Parameters.Plot.yData
 Analysis.Core.Photometry=data;
 

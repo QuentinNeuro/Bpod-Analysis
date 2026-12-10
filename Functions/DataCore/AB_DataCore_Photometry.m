@@ -12,7 +12,7 @@ if isfield(Analysis.Core,'Photometry')
 end
 
 % Data
-nbOfChannels=size(Analysis.Parameters.Photometry.Channels,2);
+nCells=size(Analysis.Parameters.Photometry.CellID,2);
 phase=Analysis.Parameters.Photometry.Phase;
 ampField=Analysis.Parameters.Photometry.AmpField;
 freqField=Analysis.Parameters.Photometry.FreqField;
@@ -34,7 +34,7 @@ decimateFactor=ceil(sampRate/sampRateDecimated);
 
 %% Data extraction
 if Analysis.Parameters.Photometry.Photometry(nSessions)
-for c=1:nbOfChannels
+for c=1:nCells
     thisDataField=Analysis.Parameters.Photometry.DataField{c};
 for t=1:nTrials
 % Trial specific parameters    
@@ -56,8 +56,9 @@ for t=1:nTrials
                 if Analysis.Parameters.Photometry.Version<2
                     thisData=SessionData.(thisDataField){t}(:,multiplex(c));
                 else
-                    thisData=SessionData.Photometry.Data.(thisDataField){t}(:,multiplex(c));
+                    thisData=SessionData.Photometry.Data.(thisDataField){multiplex(c),t};
                 end
+                thisData=decimate(thisData,decimateFactor);
         end
     else
         thisData=NaN(1,duration*sampRate/decimateFactor);

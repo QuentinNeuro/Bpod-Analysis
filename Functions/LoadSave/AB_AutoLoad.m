@@ -37,7 +37,7 @@ if exist('SessionData','var')
         LP.P.Spikes.Spikes=1;
         testRecTypes=testRecTypes+1;
     end
-    if ~isempty(ls('*PMT_*')) % could also use SessionData.GUI.Prime;
+    if ~isempty(ls('*PMT_*')) || ~isempty(ls('*PRIME*')) % could also use SessionData.GUI.Prime;
         LP.P.Prime.Wheel=1;
         LP.P.Data.RecordingType='Prime';
         LP.P.Prime.Prime=1;

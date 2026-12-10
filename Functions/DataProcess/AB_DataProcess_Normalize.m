@@ -52,12 +52,12 @@ switch testNormalize
 end
 
 % set data to zero if requested
-dataZero=0;
 if ~isempty(testZeroAt)
     timeTW_ZeroIO=timeTW>testZeroAt(1) & timeTW<testZeroAt(2);
     dataTW_Zero=dataTW_N.*timeTW_ZeroIO;
     dataZero=mean(dataTW_Zero,2,'omitnan');
+    dataTW_N=dataTW_N-dataZero;
 end
-dataTW_N=dataTW_N-dataZero;
+
 
 end

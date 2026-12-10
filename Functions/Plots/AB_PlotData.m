@@ -49,7 +49,11 @@ for i=1:nbOfTypes
     thistype=Group{i};
     if Analysis.(thistype).nTrials
     [~,dataAVG]=AB_PlotData_SelectorAVG(Analysis,thistype);
-    nbOfPlotsY=3+3*size(dataAVG,2);
+    if Analysis.Parameters.Plot.Licks
+        nbOfPlotsY=3+3*size(dataAVG,2);
+    else
+        nbOfPlotsY=0+3*size(dataAVG,2);
+    end
 %Raster plots y axes
     if Analysis.(thistype).nTrials > maxtrial
         maxtrial=Analysis.(thistype).nTrials;
@@ -80,12 +84,15 @@ for i=1:nbOfTypes
     thistype=Group{i};
 %% Licking data
 % Lick Raster
-    subplot(nbOfPlotsY,nbOfPlotsX,[thisplot thisplot+nbOfPlotsX]); hold on;
-    title(Analysis.(thistype).Name);
+subplot(nbOfPlotsY,nbOfPlotsX,[thisplot thisplot+nbOfPlotsX]); hold on;
+title(Analysis.(thistype).Name);
+if Analysis.Parameters.Plot.Licks
     if thisplot==1
         ylabel(labely1);
     end
+end
 if Analysis.(thistype).nTrials
+    if Analysis.Parameters.Plot.Licks
     set(gca,'XLim',xTime,'XTick',xtickvalues,'YLim',[0 maxtrial+1],'YDir','reverse');
     plot(cell2mat(Analysis.(thistype).Licks.Events'),cell2mat(Analysis.(thistype).Licks.Trials'),'sk',...
         'MarkerSize',2,'MarkerFaceColor','k');
@@ -104,8 +111,11 @@ if Analysis.(thistype).nTrials
     for e=1:nEpochs
         plot(Analysis.(thistype).Time.(epochNames{e})(1,:),[maxrate maxrate],['-' epochColors(e)],'LineWidth',2)
     end
-
-    counterphotoplot=[3 4 5];
+        counterphotoplot=[3 4 5];
+    else
+        counterphotoplot=[0 1 2];
+    end
+    
 
 %% Neuronal Data
 [timeAVG,dataAVG,semAVG,labelYData]=AB_PlotData_SelectorAVG(Analysis,thistype);

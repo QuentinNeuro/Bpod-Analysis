@@ -7,7 +7,7 @@ function Analysis=AB_FilterTrialType(Analysis)
 
 %% Filter
 ttNbs=unique(Analysis.AllData.TrialTypes);
-for i=1:Analysis.Parameters.Behavior.nbOfTrialTypes
+for i=1:length(ttNbs)
     t=ttNbs(i);
     thistype=sprintf('type_%.0d',t);
     Logicals=false(Analysis.AllData.nTrials,1);

@@ -5,9 +5,10 @@ function Analysis=AB_TrialTypes_FiltersAndPlot(Analysis)
 %function designed by Quentin 2017
 
 %% Sort Data according to the trial type number
+% Analysis.Parameters.Behavior.TrialNames={'Left','Center','Right'}
 Analysis=AB_FilterTrialType(Analysis);
 ttNbs=unique(Analysis.AllData.TrialTypes);
-for i=1:Analysis.Parameters.Behavior.nbOfTrialTypes
+for i=1:length(ttNbs)
     theseTypes{i}=sprintf('type_%.0d',ttNbs(i));
     Analysis=AB_DataSort(Analysis,theseTypes{i});
     Analysis.(theseTypes{i}).Name=Analysis.Parameters.Behavior.TrialNames{ttNbs(i)};

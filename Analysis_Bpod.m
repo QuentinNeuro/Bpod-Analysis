@@ -30,6 +30,8 @@ Analysis=AB_CuedOutcome_FiltersAndPlot(Analysis);
 Analysis=AB_GoNogo_FiltersAndPlot(Analysis);
     case 'AuditoryTuning'
 AB_AuditoryTuning_FiltersAndPlot(Analysis);
+%     case 'VisualTuning'
+% AB_VisualTuning_FiltersAndPlot(Analysis);
     case 'Oddball'
 Analysis=AB_OddBall_FiltersAndPlot(Analysis);
     case 'Sensor'

@@ -11,12 +11,12 @@ if nargin<3
 end
 
 if Analysis.Parameters.Photometry.Photometry
-    nbOfChannels=size(Analysis.Parameters.Photometry.Channels,2);
-    for thisCh=1:nbOfChannels
-        thisChStruct=sprintf('Photo_%s',Analysis.Parameters.Photometry.Channels{thisCh});
-        x{thisCh}=Analysis.(thistype).(thisChStruct).Time(1,:);
+    nCells=size(Analysis.Parameters.Photometry.CellID,2);
+    for thisCh=1:nCells
+        thisID=Analysis.Parameters.Photometry.CellID{thisCh};
+        x{thisCh}=Analysis.(thistype).(thisID).Time(1,:);
         y{thisCh}=1:Analysis.(thistype).nTrials;
-        data{thisCh}=Analysis.(thistype).(thisChStruct).Data;
+        data{thisCh}=Analysis.(thistype).(thisID).Data;
         labelY{thisCh}=['Trials ' Analysis.Parameters.Data.Label{thisCh}];
     end
 end

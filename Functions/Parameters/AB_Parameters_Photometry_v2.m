@@ -32,27 +32,29 @@ if isfield(SessionData,'Photometry')
     end
 
 %% Names the channels for analysis script
-Par.Photometry.Channels{1}='470';
+Par.Photometry.CellID=[];
+Par.Photometry.Multiplex=[];
+Par.Photometry.CellID{1}='470';
 Par.Photometry.Multiplex(1)=1;
 
 if SessionData.TrialSettings(1).GUI.Isobestic405
-    Par.Photometry.Channels{end+1}='405';
+    Par.Photometry.CellID{end+1}='405';
     Par.Photometry.Multiplex(end+1)=2;
 end
 if and(SessionData.TrialSettings(1).GUI.RedChannel,SessionData.TrialSettings(1).GUI.DbleFibers)
-    Par.Photometry.Channels{end+1}='565';
-    Par.Photometry.Channels{end+1}='470b';
-    Par.Photometry.Channels{end+1}='565b';
+    Par.Photometry.CellID{end+1}='565';
+    Par.Photometry.CellID{end+1}='470b';
+    Par.Photometry.CellID{end+1}='565b';
     Par.Photometry.Multiplex(end+1)=1;
     Par.Photometry.Multiplex(end+1)=1;
     Par.Photometry.Multiplex(end+1)=1;
 else
 if SessionData.TrialSettings(1).GUI.RedChannel
-    Par.Photometry.Channels{end+1}='565';
+    Par.Photometry.CellID{end+1}='565';
     Par.Photometry.Multiplex(end+1)=1;
 end
 if SessionData.TrialSettings(1).GUI.DbleFibers
-    Par.Photometry.Channels{end+1}='470b';
+    Par.Photometry.CellID{end+1}='470b';
     Par.Photometry.Multiplex(end+1)=1;
 end
 end

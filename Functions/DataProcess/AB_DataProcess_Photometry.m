@@ -2,7 +2,7 @@
 
 %% Parameters
 nTrials=Analysis.AllData.nTrials;
-nChannels=size(Analysis.Parameters.Photometry.Channels,2);
+nCells=size(Analysis.Parameters.Photometry.CellID,2); % cells are equivalent to channels here
 PSTH_TW=Analysis.Parameters.Timing.PSTH;
 timeToZero=Analysis.AllData.Time.Zero;
 % Sampling Rate
@@ -20,26 +20,26 @@ baselineTW=Analysis.Parameters.Data.BaselineTW;
 baselinePts=baselineTW*sampRateDecimated;
 % Label
 if isempty(Analysis.Parameters.Data.Label)
-    for c=1:nChannels
+    for c=1:nCells
         Analysis.Parameters.Data.Label{c}=sprintf('Fiber%.0d',c);
     end
 end
 
 %% Fit Option
-fitCh=zeros(size(Analysis.Parameters.Photometry.Channels));
+fitCh=zeros(size(Analysis.Parameters.Photometry.CellID));
 if Analysis.Parameters.Photometry.Fit_470405
     Analysis=AB_Photometry_2ChFit(Analysis);
     fitCh(end+1)=1;
-    nChannels=size(Analysis.Parameters.Photometry.Channels,2);
+    nCells=size(Analysis.Parameters.Photometry.CellID,2);
 end
 
 %% PSTH and baseline extraction
 data=Analysis.Core.Photometry(Analysis.Filters.ignoredTrials);
-for c=1:nChannels
+for c=1:nCells
     dataCells=[];
     timeCells=[];
     dataBaseline=[];
-    thisID=sprintf('Photo_%s',Analysis.Parameters.Photometry.Channels{c});
+    thisID=sprintf('Photo_%s',Analysis.Parameters.Photometry.CellID{c});
     for t=1:nTrials
         thisData=decimate(data{t}(c,:),decimateFactor);
         % PSTHs
@@ -63,7 +63,7 @@ if fitCh(c)
 end
 [dataCells,baselineAVG,baselineSTD]=AB_DataProcess_Normalize(Analysis,timeCells,dataCells,dataBaseline);
 if fitCh(c)
-    dataCells=dataCellsFit;
+    dataCells=dataCellsFit-baselineAVG;
 end
 
 %% Save in structure

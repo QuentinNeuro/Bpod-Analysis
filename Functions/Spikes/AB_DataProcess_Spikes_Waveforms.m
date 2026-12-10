@@ -11,10 +11,9 @@ function stats=AB_DataProcess_Spikes_Waveforms(action,wf1,wf2)
 
 %% Parameters
 nCh=size(wf1,1);
-% for xcorr - bootstrap is not available yet - correlation index is only
-% calculated for ch=1;
+% for xcorr correlation index is only calculated on the main channel
 c=1;
-nBootStrap=[1 30];
+nBootStrap=[1 30]; % not available yet
 xcorrTrim=[2 2];
 
 %% Data Processing

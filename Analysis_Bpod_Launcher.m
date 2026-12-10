@@ -6,7 +6,7 @@ clear SessionData Analysis LP; %close all;
 warning('off','all'); warning;
 
 %% Analysis type Single/Group/Batch/Online etc
-LP.Analysis_type='Online';
+LP.Analysis_type='Single';
 LP.Save=0;                          % 1: Core Data only     // 2: Full Analysis Structure
 LP.SaveTag=[];                      % string to be added to the saved analysis file name
 LP.BatchType='';                    % Spikes DataBase MegaBatch
@@ -16,7 +16,7 @@ DB.Group='';                        %
 LP.P.Data.Label={};                     %{'ACx' 'mPFC' 'ACxL' 'ACxR' 'VS' 'BLA'}
 LP.P.Timing.ForceEpochTimeReset=[];     % [0 0 ; 0 2 ; 0 -0.5]; 0 0;NaN NaN;0 -0.5
 %% Analysis Parameters
-LP.P.Filters.Sort=1;
+LP.P.Filters.Sort=0;
 LP.P.Filters.Cells=0;
 LP.P.Filters.Pairing=0;
 % Figures
@@ -28,11 +28,12 @@ LP.P.Plot.Cells=0;                       % Generate single cell filter figures
 LP.P.Plot.Cells_Spike=0;                 % 1 for only tagged, 2 for all neurons
 LP.P.Plot.Illustrator=0;
 LP.P.Plot.Transparency=0;
+LP.P.Plot.Licks=1;
 LP.P.Plot.Illustration=[1 0 0];          % #1 basic filtergroup #2 no ylim on rasters #3 arousal plots
 % Axis
-LP.P.Plot.xTime=[-1 3];
-LP.P.Plot.yData(1,:)=[NaN NaN];     	 % Tight axis if [NaN NaN] / TBD [min max]
-LP.P.Plot.yData(2,:)=[NaN NaN];          % Tight axis if [NaN NaN] / TBD [min max]
+LP.P.Plot.xTime=[-2 4];
+LP.P.Plot.yData(1,:)=[NaN NaN];     	        % Tight axis if [NaN NaN] / TBD [min max]
+LP.P.Plot.yData(2,:)=[NaN NaN];                % Tight axis if [NaN NaN] / TBD [min max]
 % % States and Timing
 LP.P.Timing.PSTH=[-5 5];                 % PSTH
 LP.P.Timing.ZeroFirstLick=0;             % Will look for licks 0 to 2 sec after state to Zero starts
@@ -53,14 +54,14 @@ LP.P.Filters.Cells_Stats='';
 LP.P.Filters.Cells_Threshold=[];
 % Data Normalization % default Zsc=1 mov=5 befAft=1 SR=20 
 LP.P.Data.Normalize='DFF';                   % 'Zsc' 'DFF' 'No or empty or Hz'
-LP.P.Data.BaselineTW=[0.2 1.2];              % Baseline time (before PSTH)
+LP.P.Data.BaselineTW=[0.5 1.5];              % Baseline time (before PSTH)
 LP.P.Data.BaselineBefAft=1;                  % calculate Baseline before or after extracting desired PSTH
 LP.P.Data.BaselineMov=5;                     % 
 LP.P.Data.BaselineHisto=0;                   % percentage of data from the baseline to use
 LP.P.Data.ZeroTW=[];                         % in sec - within Timing.PSTH
-LP.P.Data.SamplingRateDecimated=20;         % in Hz 20 for figures 100 for archiving - DOES NOT WORK :(
+LP.P.Data.SamplingRateDecimated=100;         % in Hz 20 for figures 100 for archiving - DOES NOT WORK :(
 LP.P.Data.BaselineFit=0;                     % To come
-LP.P.Photometry.Fit_470405=1;                % To TEST
+LP.P.Photometry.Fit_470405=0;                % To TEST
 LP.P.Plot.yData(3,:)=[NaN NaN];  
 LP.OW.Photometry.PhotoCh={};                 % Force one channel only '470' - useful to group sessions with different channels
 % Event detection %AP_DataProcess_Events
@@ -99,10 +100,10 @@ LP.P.Spikes.SamplingRate=30000;
 %% PRIME
 LP.P.Prime.raw=1;
 LP.P.Prime.DataType='Depth'; % 'Depth' or 'Angle';
-LP.P.Prime.smoothing=3;
+LP.P.Prime.smoothing=1;
 LP.P.Prime.bin=4; % TBD
 LP.P.Prime.Wheel=0;
-LP.P.Prime.SiteExclusion=1;
+LP.P.Prime.SiteExclusion=[];
 LP.P.Prime.ProbeLength=2500; %TBD
 %% Miniscope
 LP.P.Miniscope.SamplingRate=10;
